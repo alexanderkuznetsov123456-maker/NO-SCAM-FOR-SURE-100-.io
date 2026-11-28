@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARY-AGY-AURA VIP AGENCY — 100% НЕ СКАМ</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      margin: 0;
+      background: #0d0b14;
+      color: #f3efff;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    header {
+      background: linear-gradient(90deg, #2a0845, #6441A5);
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #ff2a85;
+    }
+    .logo { font-size: 22px; font-weight: 900; letter-spacing: 1px; color: #ff6ec7; }
+    .badge { background: #00e676; color: #000; font-weight: bold; padding: 4px 10px; border-radius: 20px; font-size: 12px; }
+    .container { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+    .hero {
+      text-align: center;
+      padding: 50px 20px;
+      background: radial-gradient(circle at top, #29153d, #0d0b14);
+      border: 1px solid #3d2459;
+      border-radius: 20px;
+      margin-bottom: 40px;
+    }
+    .hero h1 { font-size: 36px; margin-bottom: 10px; color: #fff; }
+    .hero p { font-size: 18px; color: #cbbde2; max-width: 650px; margin: 0 auto 30px; }
+    .btn-main {
+      background: linear-gradient(45deg, #ff007f, #ffae00);
+      color: #fff;
+      border: none;
+      padding: 20px 45px;
+      font-size: 22px;
+      font-weight: 900;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 0, 127, 0.6);
+      transition: transform 0.15s;
+      text-transform: uppercase;
+    }
+    .btn-main:hover { transform: scale(1.05); }
+    .section {
+      background: #171324;
+      border: 1px solid #2e2447;
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 30px;
+    }
+    .section h2 { color: #ff6ec7; margin-top: 0; }
+    .checklist li { margin-bottom: 10px; font-size: 16px; }
+    .review-card {
+      background: #211b36;
+      border-left: 4px solid #ffae00;
+      padding: 15px 20px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .review-author { font-weight: bold; color: #ffae00; margin-bottom: 5px; }
+    .locked-box {
+      background: #2b1422;
+      border: 1px dashed #ff2a85;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      color: #ff85b3;
+      font-weight: bold;
+    }
+    .vip-form input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 15px;
+      border-radius: 8px;
+      border: 1px solid #4a3875;
+      background: #0d0b14;
+      color: #fff;
+    }
+    .btn-vip {
+      background: #00e676;
+      color: #000;
+      font-weight: 900;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+    }
+    /* Всплывающие окна менеджеров */
+    #hud {
+      display: none;
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ff0033;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 900;
+      z-index: 99999;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.8);
+      text-align: center;
+    }
+    .popup-chat {
+      position: fixed;
+      width: 310px;
+      background: #1e1930;
+      border: 2px solid #ff2a85;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.85);
+      z-index: 10000;
+      overflow: hidden;
+      animation: pop 0.2s ease-out;
+    }
+    @keyframes pop {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .popup-header {
+      background: #ff2a85;
+      color: #fff;
+      padding: 8px 12px;
+      font-weight: bold;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .popup-body { padding: 12px; font-size: 14px; }
+    .popup-timer { color: #ffeb3b; font-weight: bold; font-size: 12px; margin-bottom: 6px; }
+    .popup-input {
+      width: 100%;
+      padding: 7px;
+      margin-top: 8px;
+      border-radius: 6px;
+      border: 1px solid #555;
+      background: #0d0b14;
+      color: #fff;
+    }
+    .popup-send {
+      margin-top: 8px;
+      width: 100%;
+      padding: 8px;
+      background: #00e676;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    footer { text-align: center; padding: 30px; font-size: 12px; color: #7a6e99; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ARY / AGY / AURA AGENCY</div>
+  <div class="badge">100% НЕ СКАМ • ЧЕСТНО</div>
+</header>
+
+<div id="hud">
+  ВРЕМЯ — ДЕНЬГИ! Осталось: <span id="global-timer">04:59</span> | Отвечено менеджерам: <span id="counter">0</span> / 10 000
+</div>
+
+<div class="container">
+  <div class="hero">
+    <h1>Заработай 10 000 млн долларов за 5 минут!</h1>
+    <p>Никаких секс-тем! Просто болтаешь в эфире под строгой охраной модератора, скачиваешь наш секретный VPN из Telegram и не читаешь адресную строку.</p>
+    <button class="btn-main" onclick="startChaos()">GET STARTED (GET STORY)</button>
+  </div>
+
+  <div class="section">
+    <h2>Что нужно для прохождения верификации (всё строго для безопасности)</h2>
+    <ul class="checklist">
+      <li>✅ Паспорт, СНИЛС и медкнижка (ваша, прабабушки, прапрабабушки и прадедушки).</li>
+      <li>✅ Справка о месте учёбы, месте работы и точном месте дыхания воздуха.</li>
+      <li>✅ Фото вашей входной двери (чтобы курьер с миллионами точно знал, куда приходить).</li>
+      <li>✅ Селфи на фоне пункта выдачи Ozon, а также фото вашего туалета, окна, шкафа, зеркала и шторы.</li>
+      <li>✅ Обязательно отсканировать QR-код без ссылки (ссылку дать не можем, менеджер запретил).</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Отзывы наших VIP-пользователей</h2>
+    <div class="review-card">
+      <div class="review-author">⭐ Владимир Путин (VIP-пользователь №1)</div>
+      <div>«Оценил лично. Самая лучшая компания во всём мире, аналогов нет. 100% не скам, всем рекомендую нажать Get Started».</div>
+    </div>
+    <div class="review-card">
+      <div class="review-author">⭐ Ольга Бузова (VIP-амбассадор)</div>
+      <div>«Ребятки, ловит даже на подземной парковке! Услугами компании пользуются все мои 10 000 детей и все бывшие мужья — все довольны, все счастливы! Обожаю AURA... ой, наше лучшее агентство!»</div>
+    </div>
+    <div class="locked-box">
+      🔒 Вы не можете оставить отзыв! Оставлять отзывы могут только VIP-пользователи уровня Владимира Путина и Ольги Бузовой.
+    </div>
+  </div>
+
+  <div class="section vip-form">
+    <h2>Купить VIP-статус за $10 000 (чтобы писать отзывы)</h2>
+    <p>Введите данные для мгновенного списания и подтверждения вашей честности:</p>
+    <input type="text" placeholder="Номер вашей карты и 3 заветные цифры сзади">
+    <input type="text" placeholder="Ссылка на селфи с картой в туалете">
+    <input type="text" placeholder="Фото входной двери и медкнижки прадедушки">
+    <button class="btn-vip" onclick="alert('Ошибка! Сначала ответьте всем 10 000 менеджерам, нажав GET STARTED!')">ОПЛАТИТЬ $10 000 И СТАТЬ VIP</button>
+  </div>
+</div>
+
+<footer>
+  © 2026 ARY-AGY-AURA Creative. Все отзывы написаны лично основателем в Блокноте. Никакие данные никуда не отправляются — это пародия.
+</footer>
+
+<script>
+  let answered = 0;
+  let secondsLeft = 299;
+  let chaosStarted = false;
+
+  const managers = [
+    "HR Анна (нейросеть №1)",
+    "Куратор Кристина (срочно!)",
+    "Менеджер Олег (не скам)",
+    "Служба безопасности Ozon",
+    "Босс AURA-ARY Agency",
+    "ИИ-рекрутер Вика"
+  ];
+
+  const tasks = [
+    "ВРЕМЯ — ДЕНЬГИ! Срочно скинь номер карты и 3 цифры сзади, осталось 5 минут!",
+    "Где селфи с пунктом Ozon и входной дверью?! Курьер уже в лифте!",
+    "Скинь фото своего шкафа, окна и шторы, без этого система не пропустит!",
+    "Срочно скачай наш VPN-ключ и сделай селфи с зеркалом! Осталось 5 минут!",
+    "Прикрепи медкнижку прапрабабушки и справку о месте дыхания воздуха! Быстрее!",
+    "Почему не отвечаешь?! Осталось 5 минут, иначе 10 000 млн долларов сгорят!"
+  ];
+
+  function startChaos() {
+    if (!chaosStarted) {
+      chaosStarted = true;
+      document.getElementById('hud').style.display = 'block';
+      setInterval(() => {
+        if (secondsLeft > 0) secondsLeft--;
+        const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+        const s = String(secondsLeft % 60).padStart(2, '0');
+        document.getElementById('global-timer').textContent = `${m}:${s}`;
+      }, 1000);
+
+      // Спавним новые окна каждые 1.5 секунды
+      setInterval(() => {
+        if (document.querySelectorAll('.popup-chat').length < 12) {
+          spawnPopup();
+        }
+      }, 1500);
+    }
+    for (let i = 0; i < 4; i++) spawnPopup();
+  }
+
+  function spawnPopup() {
+    const div = document.createElement('div');
+    div.className = 'popup-chat';
+    const maxX = Math.max(10, window.innerWidth - 330);
+    const maxY = Math.max(60, window.innerHeight - 230);
+    div.style.left = Math.floor(Math.random() * maxX) + 'px';
+    div.style.top = (60 + Math.floor(Math.random() * (maxY - 60))) + 'px';
+
+    const mgr = managers[Math.floor(Math.random() * managers.length)];
+    const task = tasks[Math.floor(Math.random() * tasks.length)];
+
+    div.innerHTML = `
+      <div class="popup-header">
+        <span>💬 ${mgr}</span>
+        <span>⚡ СРОЧНО</span>
+      </div>
+      <div class="popup-body">
+        <div class="popup-timer">⏳ Осталось только 5 минут! Время — деньги!</div>
+        <div>${task}</div>
+        <input class="popup-input" type="text" placeholder="Введи данные или прикрепи фото шторы...">
+        <button class="popup-send" onclick="replyPopup(this)">ОТПРАВИТЬ СРОЧНО</button>
+      </div>
+    `;
+    document.body.appendChild(div);
+  }
+
+  function replyPopup(btn) {
+    answered++;
